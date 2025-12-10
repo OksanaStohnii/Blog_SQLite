@@ -1,0 +1,42 @@
+{% extends "../layouts/_adminLayout.njk" %}
+
+{% block title %}Admin — Posts{% endblock %}
+
+{% block content %}
+
+  <h1 class="h4 mb-3">Posts</h1>
+
+  {% if posts and posts.length %}
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Title</th>
+            <th scope="col" style="width: 20%;">Author</th>
+            <th scope="col" class="text-end" style="width: 25%;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in posts %}
+            <tr>
+              <td>{{ p.title }}</td>
+              <td>{{ p.author }}</td>
+              <td class="text-end">
+                <a href="/admin/{{ p.id }}/edit" class="btn btn-sm btn-outline-secondary me-2">Edit</a>
+
+                <form action="/admin/{{ p.id }}/delete" method="post" class="d-inline">
+                  <button type="submit" class="btn btn-sm btn-outline-danger"
+                          onclick="return confirm('Delete this post?');">
+                    Delete
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">No posts yet.</div>
+  {% endif %}
+{% endblock %}
